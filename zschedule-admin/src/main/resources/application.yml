@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: zschedule-admin
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/zschedule?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8081
+
+# JWT 配置
+zschedule:
+  admin:
+    jwt:
+      # 生产环境务必修改此密钥（建议 256 位以上随机字符串）
+      secret: zschedule-default-jwt-secret-key-please-change-in-production
+      # JWT 有效期（秒，默认 8 小时）
+      expire-seconds: 28800
+
+logging:
+  level:
+    com.zschedule: INFO

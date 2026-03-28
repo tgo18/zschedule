@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: zschedule-server
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/zschedule?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+# ZSchedule Server 配置
+zschedule:
+  server:
+    # Netty RPC 服务端口（Worker 连接此端口）
+    rpc-port: 9090
+    # 节点ID（集群部署时需各节点唯一，0~31）
+    node-id: 0
+    # 数据中心ID（0~31）
+    data-center-id: 0
+    # 时间轮预加载窗口（分钟）
+    preload-window-minutes: 5
+    # 触发器线程数
+    trigger-threads: 16
+  # 存储类型: mysql | postgresql | h2
+  store:
+    type: mysql
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.zschedule: INFO

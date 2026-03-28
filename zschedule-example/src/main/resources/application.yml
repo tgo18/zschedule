@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: zschedule-example
+  # 使用 H2 内存数据库，方便本地运行示例
+  datasource:
+    url: jdbc:h2:mem:zschedule-example;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8082
+
+# ZSchedule Worker 配置
+zschedule:
+  worker:
+    app-name: zschedule-example
+    # 本地运行示例时，假设 Server 在同机器 9090 端口
+    server-addresses: localhost:9090
+    rpc-port: 9091
+    executor-threads: 8
+
+logging:
+  level:
+    com.zschedule: DEBUG
